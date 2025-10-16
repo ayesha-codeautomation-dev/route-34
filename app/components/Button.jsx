@@ -5,31 +5,36 @@ export default function Button({ label, outlined = false }) {
   return (
     <motion.button
       whileHover={{
-        scale: 1.08,
-        boxShadow: "0 0 20px rgba(147, 197, 253, 0.5)",
-        y: -3,
+        scale: 1.07,
+        boxShadow: outlined
+          ? "0 0 20px rgba(56, 189, 248, 0.4)" // Blue glow for outlined
+          : "0 0 25px rgba(56, 189, 248, 0.6)",
+        y: -2,
       }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 250, damping: 15 }}
-      className={`relative px-8 py-3 rounded-full font-semibold text-base md:text-lg transition-all duration-300 backdrop-blur-sm shadow-[0_8px_30px_rgba(0,0,0,0.1)] 
+      whileTap={{ scale: 0.96 }}
+      transition={{ type: "spring", stiffness: 240, damping: 14 }}
+      className={`relative overflow-hidden z-[50] px-8 py-3 rounded-full font-semibold text-base md:text-lg tracking-wide transition-all duration-300 backdrop-blur-xl
       ${
         outlined
-          ? "border border-white/30 text-white hover:bg-white/10"
-          : "bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-white hover:from-blue-500 hover:to-purple-500"
+          ? "border border-blue-400 text-blue-500 hover:bg-blue-100/40"
+          : "bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 text-white shadow-lg hover:from-cyan-500 hover:to-purple-700"
       }`}
     >
-      {/* === 3D Glow Layer === */}
-      <motion.span
-        className="absolute inset-0 rounded-full bg-gradient-to-r from-white/20 to-transparent opacity-0 blur-md"
-        whileHover={{ opacity: 1 }}
-        transition={{ duration: 0.4 }}
-      />
+      {/* === Glow layer for filled buttons === */}
+      {!outlined && (
+        <motion.div
+          className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 opacity-0 blur-xl"
+          whileHover={{ opacity: 0.4 }}
+          transition={{ duration: 0.4 }}
+        />
+      )}
 
-      {/* === Floating animation for subtle liveliness === */}
+      {/* === Floating text === */}
       <motion.span
-        animate={{ y: [0, -3, 0] }}
+        className="relative z-10"
+        animate={{ y: [0, -2, 0] }}
         transition={{
-          duration: 3,
+          duration: 3.5,
           repeat: Infinity,
           ease: "easeInOut",
           delay: Math.random(),

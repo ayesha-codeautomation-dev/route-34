@@ -40,7 +40,7 @@ export default function FAQSection() {
   }, []);
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden text-white">
+    <section className="relative w-full min-h-screen flex items-center justify-start overflow-hidden text-white">
       {/* === Fullscreen 3D Background === */}
       <div className="absolute inset-0 z-0">
         <spline-viewer
@@ -53,18 +53,17 @@ export default function FAQSection() {
       </div>
 
       {/* === FAQ Content === */}
-      <div className="relative z-10 max-w-3xl w-full px-6 lg:px-16 py-20">
+      <div className="relative z-10  px-6 lg:px-16 py-20">
         <motion.h2
           className="text-4xl lg:text-5xl font-bold mb-10 leading-tight"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Frequently Asked{" "}
-          <span className="text-[#C69C6D]">Questions</span>
+          Frequently Asked <span className="text-[#C69C6D]">Questions</span>
         </motion.h2>
 
-        <div className="space-y-5">
+        <div className="space-y-5 max-w-3xl w-full">
           {faqs.map((faq, i) => (
             <motion.div
               key={i}

@@ -15,27 +15,27 @@ const designs = [
 
 export default function TopDesigns() {
   return (
-    <section className="relative bg-[#F5FCFC] py-28 px-6 lg:px-24 overflow-hidden">
-      {/* ✨ Floating Gradient Blurs for Ambient Depth */}
+    <section className="relative bg-[#F5FCFC] py-20 sm:py-28 px-4 sm:px-8 lg:px-24 overflow-hidden">
+      {/* ✨ Floating Gradient Blurs */}
       <motion.div
-        className="absolute top-[10%] left-[5%] w-[500px] h-[500px] bg-[#C69C6D]/30 blur-[180px] rounded-full"
+        className="absolute top-[10%] left-[5%] w-[250px] sm:w-[400px] lg:w-[500px] h-[250px] sm:h-[400px] lg:h-[500px] bg-[#C69C6D]/30 blur-[120px] rounded-full"
         animate={{ y: [0, 60, 0], opacity: [0.4, 0.6, 0.4] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-[5%] right-[5%] w-[400px] h-[400px] bg-[#C8E7E6]/40 blur-[160px] rounded-full"
+        className="absolute bottom-[5%] right-[5%] w-[200px] sm:w-[350px] lg:w-[400px] h-[200px] sm:h-[350px] lg:h-[400px] bg-[#C8E7E6]/40 blur-[100px] rounded-full"
         animate={{ y: [0, -40, 0], opacity: [0.3, 0.6, 0.3] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20 items-start relative z-10">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-20 items-center lg:items-start relative z-10">
         {/* 🪶 Left Text Section */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="lg:w-1/3 space-y-6"
+          className="w-full lg:w-1/3 text-center lg:text-left space-y-6"
         >
           <motion.p
             className="uppercase text-sm tracking-[0.2em] text-gray-500 font-semibold"
@@ -44,24 +44,22 @@ export default function TopDesigns() {
           >
             Discover
           </motion.p>
-          <h2 className="text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
             Oswego’s <br />
             <span className="text-[#C69C6D] drop-shadow-md">Top Designs</span>
           </h2>
-          <p className="text-gray-700 text-lg leading-relaxed max-w-md">
+          <p className="text-gray-700 text-base sm:text-lg leading-relaxed max-w-md mx-auto lg:mx-0">
             Explore the exquisite craftsmanship and innovative designs crafted
-            by Oswego’s leading experts in cabinetry and countertops. Each
-            design showcases the perfect balance between aesthetics and
-            functionality.
+            by Oswego’s leading experts in cabinetry and countertops.
           </p>
         </motion.div>
 
-        {/* 🧊 Right Gallery Grid with 3D Motion */}
+        {/* 🧊 Right Gallery Grid */}
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
-          className="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-10"
+          className="w-full lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
         >
           {designs.map((src, index) => (
             <DesignCard key={index} src={src} index={index} />
@@ -73,7 +71,7 @@ export default function TopDesigns() {
 }
 
 /* ------------------------------
-   🎨 Interactive 3D Card Component
+   🎨 Responsive 3D Card
 --------------------------------*/
 function DesignCard({ src, index }) {
   const x = useMotionValue(0);
@@ -106,7 +104,7 @@ function DesignCard({ src, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
       viewport={{ once: true }}
-      className="relative group w-full h-64 sm:h-72 lg:h-80 rounded-3xl overflow-hidden bg-white/80 border border-white/40 backdrop-blur-xl shadow-[0_0_40px_rgba(0,0,0,0.1)] hover:shadow-[0_0_60px_rgba(198,156,109,0.3)] transition-all duration-700"
+      className="relative group w-full aspect-[4/3] rounded-3xl overflow-hidden bg-white/80 border border-white/40 backdrop-blur-xl shadow-[0_0_40px_rgba(0,0,0,0.1)] hover:shadow-[0_0_60px_rgba(198,156,109,0.3)] transition-all duration-700"
     >
       {/* Image Layer */}
       <Image
@@ -130,10 +128,12 @@ function DesignCard({ src, index }) {
         animate={hovered ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.3 }}
       >
-        <p className="text-sm uppercase tracking-wide opacity-80">
+        <p className="text-xs sm:text-sm uppercase tracking-wide opacity-80">
           Premium Design
         </p>
-        <h3 className="text-xl font-semibold">Design {index + 1}</h3>
+        <h3 className="text-lg sm:text-xl font-semibold">
+          Design {index + 1}
+        </h3>
       </motion.div>
 
       {/* Glow Effect */}

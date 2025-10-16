@@ -78,7 +78,7 @@ export default function VideoSection() {
 
         {/* === Text Overlay === */}
         <motion.div
-          className="absolute bottom-12 left-12 z-20 text-white"
+          className="hidden md:absolute bottom-12 left-12 z-20 text-white"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 1 }}
